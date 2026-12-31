@@ -37,13 +37,13 @@ using Microsoft.Win32;
 [assembly: TargetFramework(".NETCoreApp,Version=v10.0", FrameworkDisplayName = ".NET 10.0")]
 [assembly: AssemblyCompany("LudoTechBoot")]
 [assembly: AssemblyConfiguration("Release")]
-[assembly: AssemblyFileVersion("3.1.0.0")]
-[assembly: AssemblyInformationalVersion("3.1.0")]
+[assembly: AssemblyFileVersion("3.2.0.0")]
+[assembly: AssemblyInformationalVersion("3.2.0")]
 [assembly: AssemblyProduct("LudoTechBoot")]
 [assembly: AssemblyTitle("LudoTechBoot")]
 [assembly: TargetPlatform("Windows7.0")]
 [assembly: SupportedOSPlatform("Windows7.0")]
-[assembly: AssemblyVersion("3.1.0.0")]
+[assembly: AssemblyVersion("3.2.0.0")]
 namespace TechBoot;
 
 public sealed class Engine
@@ -1136,7 +1136,7 @@ public sealed class Engine
 		case "info":
 			return new
 			{
-				version = "3.1.0",
+				version = "3.2.0",
 				tools = Tools.Keys,
 				win = true,
 				live = false,
