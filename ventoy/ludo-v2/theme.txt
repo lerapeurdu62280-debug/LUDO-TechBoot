@@ -1,0 +1,23 @@
+# LUDO TechBoot - S.O.S INFO LUDO (fabriqué par LudoPE\menu\theme_demarrage.py)
+desktop-image: "background.png"
+desktop-color: "#040c16"
+title-text: ""
+message-color: "#f7fafc"
+message-bg-color: "#061529"
+terminal-font: "Unifont Regular 16"
++ boot_menu {
+  left = 4%
+  top = 19%
+  width = 46%
+  height = 71%
+  item_font = "Ludo Manrope 28"
+  item_color = "#cfd9e8"
+  selected_item_color = "#ffffff"
+  item_height = 38
+  item_padding = 12
+  item_spacing = 15
+  item_icon_space = 18
+  icon_width = 36
+  icon_height = 36
+  selected_item_pixmap_style = "actif_*.png"
+}

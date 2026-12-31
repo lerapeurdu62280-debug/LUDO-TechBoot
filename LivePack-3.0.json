@@ -1,0 +1,56 @@
+[
+  {
+    "name": "WinRE-Windows-10-x64.wim",
+    "relative": "ISO/02-Windows-PE/Windows-10/WinRE-Windows-10-x64.wim",
+    "bytes": 455202633,
+    "sha256": "9DF5149A67EE35798C35F552133B25F293C4DADBC68565D35F08DAAFDD36FCC8"
+  },
+  {
+    "name": "WinRE-Windows-11-x64.wim",
+    "relative": "ISO/02-Windows-PE/Windows-11/WinRE-Windows-11-x64.wim",
+    "bytes": 804884156,
+    "sha256": "17AE45F7DC587BA1CE91C3A5F46C68CD3D0A57A918191B1D457551F957A9C45E"
+  },
+  {
+    "name": "LUDO-Live-10.iso",
+    "relative": "ISO/02-Windows-Live/LUDO-Live-10.iso",
+    "bytes": 1020983296,
+    "sha256": "E831F45DAB1576A5F18F9BED6F89A3BB430579F3F047C1FC31B3D8DA1DAB786D"
+  },
+  {
+    "name": "LUDO-Live-11.iso",
+    "relative": "ISO/02-Windows-Live/LUDO-Live-11.iso",
+    "bytes": 1194596352,
+    "sha256": "E3180B4CFFB07855A2FC2DBB6E8228B00B74381099A0B7E3FE48E1521E0B1E5D"
+  },
+  {
+    "name": "supergrub2-classic-2.06s4-multiarch-CD.iso",
+    "relative": "ISO/03-Boot/supergrub2-classic-2.06s4-multiarch-CD.iso",
+    "bytes": 24905728,
+    "sha256": "D26EE9CDA990051FBE4C2B367659DF5156A130A7ADA29F0B4FB0E65928D8EBAB"
+  },
+  {
+    "name": "gparted-live-1.8.1-6-amd64.iso",
+    "relative": "ISO/06-Disques/gparted-live-1.8.1-6-amd64.iso",
+    "bytes": 720371712,
+    "sha256": "D789C38779F0D6F7026C12F44C2C52A04F66E28A1AEA7D51F3045AD1BBF28411"
+  },
+  {
+    "name": "shredos-2025.11_32_x86-64_v0.43.1_20261010.iso",
+    "relative": "ISO/06-Disques/shredos-2025.11_32_x86-64_v0.43.1_20261010.iso",
+    "bytes": 358612992,
+    "sha256": "D0FFB8D7B346289DB93094DBF1D2A64692B7F7CB179CC1CA76B74FDFFBAC1414"
+  },
+  {
+    "name": "clonezilla-live-3.3.5-12-amd64.iso",
+    "relative": "ISO/07-Clonage/clonezilla-live-3.3.5-12-amd64.iso",
+    "bytes": 527433728,
+    "sha256": "D8F41ACFA1CD7C97E6F1D6A661AAA5CFE951066667F3913A326993D1640A4A1C"
+  },
+  {
+    "name": "systemrescue-13.04-amd64.iso",
+    "relative": "ISO/10-Linux/systemrescue-13.04-amd64.iso",
+    "bytes": 1451065344,
+    "sha256": "0BCEEF177DE6A39B7088A2625AB9100B953470D02948A03FE81F5EE9DBA68938"
+  }
+]

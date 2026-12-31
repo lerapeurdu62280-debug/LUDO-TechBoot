@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>annotations</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <ApplicationIcon>Kit\LUDO-TechBoot.ico</ApplicationIcon>
+    <NoWarn>$(NoWarn);CS8632</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4402.50" />
+    <PackageReference Include="System.Management" Version="9.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- menu\LudoMenu.cs est un programme à part (menu de démarrage dans le Live), compilé séparément avec csc.exe : voir menu\construire.ps1 -->
+    <Compile Remove="menu\**\*.cs" />
+    <Content Include="Web\**\*" Link="Web\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Kit\**\*" Link="Kit\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="ventoy\**\*" Link="ventoy\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="INVENTAIRE-IMAGES.json" Link="INVENTAIRE-IMAGES.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Catalogue-Objectif-180.json" Link="Catalogue-Objectif-180.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="LivePack-3.0.json" Link="LivePack-3.0.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

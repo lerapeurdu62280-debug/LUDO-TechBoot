@@ -1,0 +1,13 @@
+bin/
+obj/
+*.user
+graphify-out/
+sortie/
+live/
+cache/
+essai-vm/
+test-data/
+*.iso
+*.wim
+*.esd
+ventoy-*-windows.zip

@@ -1,0 +1,51 @@
+[
+  {
+    "file": "ISO\\01-Studio\\LudoTechBoot-WinPE.iso",
+    "bytes": 639010816,
+    "sha256": "E5D84F6B1629C94C3120C09B88EBC415606A2871B588A8408F0A46649CB228CC",
+    "publisher_hash_checked": false,
+    "boot_status": "BIOS et UEFI valides en VM, sans Secure Boot"
+  },
+  {
+    "file": "ISO\\04-RAM\\grub-memtest.iso",
+    "bytes": 20295680,
+    "sha256": "8A8E257B37CF5983C913006A268EDE5B0ED144FE356E7BF807398C7B2BEA8390",
+    "publisher_hash_checked": true,
+    "boot_status": "Test memoire demarre en VM BIOS (version precedente, media inchange)"
+  },
+  {
+    "file": "ISO\\05-Hardware\\Diagnostic-UEFI-x64.iso",
+    "bytes": 8437760,
+    "sha256": "60B66EC43B42E9E28ACA9EA286B749063BF560F42DE1C36AD3F32F7CE89CE9AB",
+    "publisher_hash_checked": false,
+    "boot_status": "UEFI valide en VM"
+  },
+  {
+    "file": "ISO\\05-Hardware\\Diagnostic.efi",
+    "bytes": 7168,
+    "sha256": "EF473BD132C928B6ACA7C40F2081DEC65C3D5C4A28480DD82F3706309F6BF6BB",
+    "publisher_hash_checked": false,
+    "boot_status": "ISO du module validee UEFI sans Secure Boot"
+  },
+  {
+    "file": "ISO\\07-Clonage\\rescuezilla-2.6.2-64bit.resolute.iso",
+    "bytes": 1722134528,
+    "sha256": "20DFDAD31D3DA56B8DD3978159721F19071916F65E123003A850FDECEC85AE3F",
+    "publisher_hash_checked": true,
+    "boot_status": "SHA-256 editeur verifie, menu et chargement valides, bureau non confirme"
+  },
+  {
+    "file": "ISO\\09-Antivirus\\Kaspersky-Rescue-Disk.iso",
+    "bytes": 1070125056,
+    "sha256": "EB68596EE9D7A629BF524E3F22445BD6745072082458EF95CEB69A458F85B6EC",
+    "publisher_hash_checked": false,
+    "boot_status": "Site officiel, integrite de copie verifiee; menu BIOS visible, licence a verifier; pas de checksum publie confirme ni de scan teste"
+  },
+  {
+    "file": "ISO\\11-Windows\\Windows-11-Installation-et-Reparation.iso",
+    "bytes": 9062821888,
+    "sha256": "AA515279F02FB2B425EFF341F0A1F158D61288C72CCA5F9D87B79B5A23F7F918",
+    "publisher_hash_checked": false,
+    "boot_status": "ISO locale utilisateur; copie integre; installation et Windows RE non testes"
+  }
+]

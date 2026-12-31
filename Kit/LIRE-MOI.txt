@@ -1,0 +1,11 @@
+LUDO TechBoot | S.O.S INFO LUDO
+Clé USB de dépannage interne. Ajouter les ISO autorisées dans les dossiers ISO selon leur catégorie.
+La partition VTOYEFI est réservée à Ventoy. Ne pas la monter, écrire dedans ni la supprimer.
+Les outils portables sont disponibles dans Outils-portables :
+- 7-Zip : 7Zip\7zFM.exe
+- Explorer++ : ExplorerPP\Explorer++.exe
+- Notepad++ : NotepadPP\notepad++.exe
+- CrystalDiskInfo : CrystalDiskInfo\DiskInfo.exe
+- TestDisk et PhotoRec : TestDisk\testdisk_win.exe et TestDisk\qphotorec_win.exe
+Versions locales autorisées, certaines anciennes. Vérifier les versions et la compatibilité avec chaque environnement de dépannage. La licence de chaque logiciel reste applicable. Aucun logiciel commercial activé n’est fourni.
+Ne jamais réparer, restaurer, cloner ou écrire sur un disque client sans sauvegarde et validation de la cible. Les ISO ne sont pas incluses par défaut.
