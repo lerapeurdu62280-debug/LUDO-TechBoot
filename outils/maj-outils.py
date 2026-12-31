@@ -33,6 +33,12 @@ EXTRAS = [
 
 # (dossier sur la clé, adresse, SHA-256 officiel)
 IMAGES = [
+    ("14-ChromeOS", "https://dl.google.com/dl/edgedl/chromeos/recovery/chromeos_16868.39.0_reven_recovery_stable-channel_RevenMPKeys-v11.bin.zip",
+     "fe176395e4f0cae4143a74bcda4e856b7ecb40da446d6031bc8cc411f497e7c9"),
+    ("13-Android-TV", "https://sourceforge.net/projects/lineageos-tv-x86/files/lineage-21.0/x86_64_tv/lineage-21.0-20260331-UNOFFICIAL-x86_64_tv-signed.iso",
+     "29c44bb7bb0cb6531a11e3778377c985c4c96b881b2666fba3901e4c21d67bc2"),
+    ("10-Linux", "https://mirrors.edge.kernel.org/linuxmint/stable/27/linuxmint-27-cinnamon-64bit.iso",
+     "ec7a7bf20016d2fcc571f3ab677a153086d190c2a956fd15d85e822f48aabbec"),
     ("10-Linux", "https://fastly-cdn.system-rescue.org/releases/13.04/systemrescue-13.04-amd64.iso",
      "0bceef177de6a39b7088a2625ab9100b953470d02948a03fe81f5ee9dba68938"),
     ("06-Disques", "https://downloads.sourceforge.net/gparted/gparted-live-1.8.1-6-amd64.iso",

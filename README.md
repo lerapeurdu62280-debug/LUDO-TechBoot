@@ -39,6 +39,13 @@ propre** abonnement ou ta clé API. Installation : [`ia/README.md`](ia/README.md
 <img src="docs/images/assistant.png" width="760" alt="Assistant IA : sauvegarde client">
 </div>
 
+## Installation de systèmes
+
+Une rubrique du menu de démarrage regroupe les installations : Windows, **Linux Mint 27** et
+**Android TV** (LineageOS TV 21). L'image de récupération **ChromeOS Flex** est rangée sur la clé, à
+écrire avec Rufus. `outils/maj-outils.py` les télécharge depuis les miroirs officiels et vérifie leur
+empreinte.
+
 ## Catalogue d'outils
 
 | Catégorie | Outils |

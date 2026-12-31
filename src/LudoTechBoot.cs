@@ -90,7 +90,10 @@ public sealed class Engine
 		["gparted-live-1.8.1-6-amd64.iso"] = "ISO/06-Disques/gparted-live-1.8.1-6-amd64.iso",
 		["shredos-2025.11_32_x86-64_v0.43.1_20261010.iso"] = "ISO/06-Disques/shredos-2025.11_32_x86-64_v0.43.1_20261010.iso",
 		["clonezilla-live-3.3.5-12-amd64.iso"] = "ISO/07-Clonage/clonezilla-live-3.3.5-12-amd64.iso",
-		["systemrescue-13.04-amd64.iso"] = "ISO/10-Linux/systemrescue-13.04-amd64.iso"
+		["systemrescue-13.04-amd64.iso"] = "ISO/10-Linux/systemrescue-13.04-amd64.iso",
+		["chromeos_16868.39.0_reven_recovery_stable-channel_RevenMPKeys-v11.bin.zip"] = "ISO/11-Windows/ChromeOS-Flex/chromeos_16868.39.0_reven_recovery_stable-channel_RevenMPKeys-v11.bin.zip",
+		["lineage-21.0-20260331-UNOFFICIAL-x86_64_tv-signed.iso"] = "ISO/11-Windows/lineage-21.0-20260331-UNOFFICIAL-x86_64_tv-signed.iso",
+		["linuxmint-27-cinnamon-64bit.iso"] = "ISO/11-Windows/linuxmint-27-cinnamon-64bit.iso"
 	};
 
 	private static readonly PackImage[] LocalPack = LoadLivePack();
@@ -128,7 +131,7 @@ public sealed class Engine
 	private static readonly string[] Titles = new string[13]
 	{
 		"Démarrer LUDO TechBoot", "Récupération Windows", "Réparation du démarrage", "Test mémoire (Memtest86+)", "Diagnostic matériel", "Disques et partitions", "Sauvegarde et clonage", "Récupération de données", "Antivirus hors ligne", "Systèmes Linux live",
-		"Installation de Windows", "Mes images ISO", "Windows Live"
+		"Installation de systèmes", "Mes images ISO", "Windows Live"
 	};
 
 	private static readonly Dictionary<string, string> Tools = new Dictionary<string, string>
@@ -207,6 +210,8 @@ public sealed class Engine
 	private static readonly (string Debut, string Titre)[] NomsDemarrage =
 	{
 		("LUDO-Live-11", "Windows 11 Live  ·  tous les outils"),
+		("linuxmint", "Linux Mint  ·  installer Linux"),
+		("lineage", "Android TV  ·  l'installer sur un PC"),
 		("LUDO-Live-10", "Windows 10 Live  ·  PC plus anciens"),
 		("WinRE-Windows-11", "Windows 11  ·  réparation Microsoft"),
 		("WinRE-Windows-10", "Windows 10  ·  réparation Microsoft"),

@@ -41,7 +41,7 @@ async function usbProgress(){
 }
 document.addEventListener('click',e=>{if(e.target.closest('#usbWizard'))usbWizard();else if(e.target.closest('#usbUpdate')&&usbState.selected)usbWizard(usbState.selected.disk);});
 
-const usbNames=['Démarrer LUDO TechBoot','Récupération Windows','Réparation du démarrage','Test mémoire (Memtest86+)','Diagnostic matériel','Disques et partitions','Sauvegarde et clonage','Récupération de données','Antivirus hors ligne','Systèmes Linux live','Installation de Windows','Mes images ISO','Windows Live'];
+const usbNames=['Démarrer LUDO TechBoot','Récupération Windows','Réparation du démarrage','Test mémoire (Memtest86+)','Diagnostic matériel','Disques et partitions','Sauvegarde et clonage','Récupération de données','Antivirus hors ligne','Systèmes Linux live','Installation de systèmes','Mes images ISO','Windows Live'];
 const usbFolders=['01-Studio','02-Windows-PE','03-Boot','04-RAM','05-Hardware','06-Disques','07-Clonage','08-Donnees','09-Antivirus','10-Linux','11-Windows','12-Perso','02-Windows-Live'];
 function emptyUsbGroups(){return usbNames.map((title,i)=>({title,folder:usbFolders[i],files:[]}))}
 let usbState={devices:[],selected:null,groups:emptyUsbGroups(),folders:[]},usbReading=false,usbError='',usbScanned=false;
