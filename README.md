@@ -42,9 +42,9 @@ propre** abonnement ou ta clé API. Installation : [`ia/README.md`](ia/README.md
 ## Installation de systèmes
 
 Une rubrique du menu de démarrage regroupe les installations : Windows, **Linux Mint 27** et
-**Android TV** (LineageOS TV 21). L'image de récupération **ChromeOS Flex** est rangée sur la clé, à
-écrire avec Rufus. `outils/maj-outils.py` les télécharge depuis les miroirs officiels et vérifie leur
-empreinte.
+**Android TV** (LineageOS TV 21, version communautaire non officielle). L'image de récupération
+**ChromeOS Flex** est rangée sur la clé, à écrire avec Rufus. Les adresses et les empreintes SHA-256
+des trois images sont dans la liste `IMAGES` de [`outils/maj-outils.py`](outils/maj-outils.py).
 
 ## Catalogue d'outils
 
@@ -107,9 +107,11 @@ L'application compile sans ces fichiers, mais `LudoTechBoot.exe --self-test` éc
 1. **Build** : `dotnet build -c Release` (SDK .NET 10, Windows, pour WPF/WebView2).
 2. **Outils** : ajouter les fichiers ci-dessus. `python outils/maj-outils.py` met à jour un atelier
    `Portables-Atelier/` déjà installé ; il ne le crée pas (il lui faut un `LudoLauncher.exe`).
-3. **Live** : construire les images Live Windows avec PhoenixPE, puis mettre leurs tailles et
-   SHA-256 dans `LivePack-3.0.json` : celles du dépôt sont les miennes, les vôtres seront refusées
-   sans cette mise à jour.
+3. **Pack** : réunir dans un dossier `LivePack/`, à côté de `LudoTechBoot.exe` et sans sous-dossiers,
+   tous les fichiers listés dans `LivePack-3.0.json` (images Live, WinRE, ISO libres, ChromeOS) et les
+   deux modules `ventoy_wimboot.img` et `ventoy_vhdboot.img` de Ventoy. Construire les images Live
+   Windows avec PhoenixPE, puis mettre leurs tailles et SHA-256 dans `LivePack-3.0.json` : celles du
+   dépôt sont les miennes, les vôtres seront refusées sans cette mise à jour.
 4. **Clé** : lancer `LudoTechBoot.exe` et préparer une clé USB.
 
 > ⚠️ La préparation de la clé écrase le lecteur choisi : vérifiez le bon lecteur avant de valider.
