@@ -77,13 +77,13 @@ static class Natif
 
 static class Catalogue
 {
-    public const string Essentiels = "Essentiels", Tous = "Tous les outils", Live = "Dans le Live";
+    public const string Assistant = "Assistant IA", Essentiels = "Essentiels", Tous = "Tous les outils", Live = "Dans le Live";
 
     static readonly string[] Ordre = { Essentiels, "Diagnostic matériel", "Disques et stockage", "Récupération de données",
         "Sauvegarde et images", "Maintenance Windows", "Pilotes", "Sécurité", "Diagnostic système", "Journaux et analyse",
         "Réseau et Internet", "Fichiers et archives", "Documents et rapports", "Mobiles et USB", "Supports de démarrage", Live };
 
-    static readonly string[] Favoris = { "CrystalDiskInfo", "CPUZ", "CrystalDiskMark", "TestDisk", "PhotoRec", "Explorer++",
+    static readonly string[] Favoris = { Assistant, "CrystalDiskInfo", "CPUZ", "CrystalDiskMark", "TestDisk", "PhotoRec", "Explorer++",
         "7-Zip", "WinDirStat", "Everything", "Autoruns", "ProcessExplorer", "BlueScreenView", "SDIO", "Notepad++", "Rufus", "PE Network", "Firefox" };
 
     static readonly string[][] Inclus = {
@@ -131,6 +131,8 @@ static class Catalogue
         var pf = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
         if (racine != null)
         {
+            var ia = racine + @"\IA\LudoIA.exe";
+            Ajouter(liste, Assistant, "Diagnostic système", "L'IA analyse le PC et aide à dépanner, sans Internet.", ia, ia, "");
             var outils = racine + @"\Outils-portables\";
             foreach (var i in Inclus) Ajouter(liste, i[0], i[2], i[3], outils + i[1], outils + i[1], "");
             var perso = outils + "Personnels";
@@ -522,6 +524,13 @@ class Menu : Grid
 
     void Lancer(Outil o) { Executer(o.Lancer, o.Arguments); }
 
+    public bool OuvrirAssistant()
+    {
+        var a = outils.FirstOrDefault(o => o.Nom == Catalogue.Assistant);
+        if (a != null) Lancer(a);
+        return a != null;
+    }
+
     void Executer(string fichier, string args)
     {
         try
@@ -620,7 +629,12 @@ class Programme
             {
                 tours++;
                 bool pret = Process.GetProcessesByName("WinXShell").Length > 0 && Natif.FindWindow(null, "PhoenixPE_SplashWnd") == IntPtr.Zero;
-                if (tours > 5 && (pret || tours > 120)) { attente.Stop(); if (!fenetre.IsVisible) Basculer(); }
+                if (tours > 5 && (pret || tours > 120))
+                {
+                    attente.Stop();
+                    // L'assistant est le coeur de la clé : il s'ouvre en premier, le menu reste sur Démarrer.
+                    if (!menu.OuvrirAssistant() && !fenetre.IsVisible) Basculer();
+                }
             };
             attente.Start();
         }

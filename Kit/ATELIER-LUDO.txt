@@ -1,0 +1,8 @@
+LUDO TECHBOOT - ATELIER PORTABLE
+Double-cliquer LUDO-Atelier.exe a la racine depuis Windows.
+Les outils sont ouverts depuis la cle, sans installation sur le PC.
+Les outils personnels munis d'un fichier ludo-tool.ini valide figurent dans le catalogue.
+Ne pas supprimer System/LUDO (visuels), ventoy (demarrage), ni la partition EFI.
+Pilotes : reseau, stockage/NVMe, stockage/RAID-VMD, USB et graphique.
+Les dossiers Pilotes et Sauvegardes sont prepares pour le technicien ; ils ne signifient pas que tous les pilotes ou logiciels sont fournis.
+Pour utiliser le mode Windows Live, redemarrer et choisir la cle dans le menu du PC.

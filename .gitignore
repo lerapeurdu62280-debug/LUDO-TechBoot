@@ -4,6 +4,7 @@ obj/
 graphify-out/
 sortie/
 live/
+!marque/live/
 cache/
 essai-vm/
 test-data/
@@ -11,3 +12,11 @@ test-data/
 *.wim
 *.esd
 ventoy-*-windows.zip
+
+# Jamais dans le dépôt : secrets, coordonnées, binaires tiers
+claude.exe
+claude-jeton.dat
+*.gguf
+llama/
+entreprise.txt
+Rapports/

@@ -1,0 +1,5 @@
+MON ENTREPRISE
+Prénom Nom, technicien informatique
+Adresse, code postal et ville
+Téléphone  ·  e-mail
+SIRET 000 000 000 00000

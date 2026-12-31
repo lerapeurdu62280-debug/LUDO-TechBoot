@@ -130,7 +130,11 @@ def approuver():
 LANCEUR = CACHE / "LudoLauncher.exe"
 CACHE.mkdir(exist_ok=True)
 if not LANCEUR.exists():
-    shutil.copy2(next(PERSO.glob("*/LudoLauncher.exe")), LANCEUR)
+    existant = next(PERSO.glob("*/LudoLauncher.exe"), None)
+    if not existant:
+        sys.exit("LudoLauncher.exe introuvable : ce script met à jour un atelier déjà installé "
+                 f"({PERSO}), il ne le crée pas.")
+    shutil.copy2(existant, LANCEUR)
 
 echecs = []
 catalogue = json.loads((APP / "Catalogue-Objectif-180.json").read_text(encoding="utf-8-sig"))

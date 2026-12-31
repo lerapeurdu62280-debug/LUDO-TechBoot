@@ -231,12 +231,27 @@ public sealed class Engine
 		return Path.GetFileName(file).StartsWith("LUDO-", StringComparison.OrdinalIgnoreCase);
 	}
 
-	private static string BuildBootMenu(IReadOnlyList<Group> groups)
+	private static string BuildBootMenu(string root, IReadOnlyList<Group> groups)
 	{
 		StringBuilder b = new StringBuilder();
 		Line("# LUDO TechBoot - catalogue gere 2.2");
 		Line("unset timeout");
 		Line("set default=0");
+		// L'assistant IA est le coeur de la clé : première entrée du menu quand il est posé sur la clé (dossier IA).
+		if (File.Exists(Path.Combine(root, "IA", "LudoIA.exe")))
+		{
+			foreach (Image live in groups.SelectMany((Group x) => x.files).Where((Image f) => f.size >= 512 && f.file.EndsWith("/LUDO-Live-11.iso", StringComparison.OrdinalIgnoreCase)).Take(1))
+			{
+				Line("menuentry \"Assistant IA S.O.S INFO LUDO  ·  diagnostic et dépannage\" --class=vtoyiso {");
+				Line(" if vt_ext_select_img_path " + GrubQuote("/" + live.file) + "; then");
+				Line("  iso_common_menuentry");
+				Line(" else");
+				Line("  echo \"Image non disponible dans Ventoy. Verifiez le fichier et les modules requis.\"");
+				Line("  sleep 3");
+				Line(" fi");
+				Line("}");
+			}
+		}
 		// Rubrique « Démarrer » sans image propre : elle propose les Windows Live, qu'on ne répète pas plus bas.
 		bool liveEnTete = groups.Any((Group x) => x.folder == "01-Studio" && x.files.Count == 0);
 		foreach (int item in Enumerable.Range(0, groups.Count))
@@ -419,7 +434,7 @@ public sealed class Engine
 		{
 			throw new IOException("Un menu F6 personnalisé existe déjà. Il a été conservé; renommez-le avant d'appliquer le menu LUDO TechBoot.");
 		}
-		string text3 = BuildBootMenu(CatalogAt(root));
+		string text3 = BuildBootMenu(root, CatalogAt(root));
 		if (text3 == text2)
 		{
 			return;
@@ -455,7 +470,7 @@ public sealed class Engine
 	{
 		try
 		{
-			return JsonNode.Parse(File.ReadAllText(Safe(root, "ventoy/ventoy.json")))?["control"] is JsonArray jsonArray && jsonArray.Any((JsonNode n) => n?["VTOY_DEFAULT_IMAGE"]?.GetValue<string>() == "F6>0") && File.ReadAllText(Safe(root, "ventoy/ventoy_grub.cfg")) == BuildBootMenu(groups);
+			return JsonNode.Parse(File.ReadAllText(Safe(root, "ventoy/ventoy.json")))?["control"] is JsonArray jsonArray && jsonArray.Any((JsonNode n) => n?["VTOY_DEFAULT_IMAGE"]?.GetValue<string>() == "F6>0") && File.ReadAllText(Safe(root, "ventoy/ventoy_grub.cfg")) == BuildBootMenu(root, groups);
 		}
 		catch
 		{
@@ -466,7 +481,7 @@ public sealed class Engine
 	private static void BootMenuSelfTest(string root)
 	{
 		List<Group> list = CatalogAt(root);
-		string menu = BuildBootMenu(list);
+		string menu = BuildBootMenu(root, list);
 		if (list.Count != 13 || Titles.Any((string t) => !menu.Contains("submenu " + GrubQuote(t), StringComparison.Ordinal)))
 		{
 			throw new Exception("Missing fixed category");

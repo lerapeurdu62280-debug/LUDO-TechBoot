@@ -29,6 +29,16 @@ qu'il contient vraiment.
 <br><sub>Menu de démarrage Ventoy personnalisé (thème <code>ventoy/ludo-v2</code>)</sub>
 </div>
 
+## Nouveau : assistant IA de dépannage
+
+Dans le Live, sans Internet : analyse du PC, **sauvegarde client vérifiée**, lecture des journaux du
+Windows en panne, export des pilotes et fiche d'intervention en PDF. Claude en option, avec **ton
+propre** abonnement ou ta clé API. Installation : [`ia/README.md`](ia/README.md).
+
+<div align="center">
+<img src="docs/images/assistant.png" width="760" alt="Assistant IA : sauvegarde client">
+</div>
+
 ## Catalogue d'outils
 
 | Catégorie | Outils |
@@ -58,6 +68,7 @@ officielle et sa licence d'usage (`scope`).
 | `src/LudoTechBoot.cs`, `LudoTechBoot.csproj` | Application WPF/WebView2 qui prépare la clé (C#, .NET 10) |
 | `Web/` | Interface de l'application (HTML/CSS/JS, WebView2) |
 | `menu/LudoMenu.cs` | Menu Démarrer custom lancé dans le Windows Live |
+| `menu/LudoIA.cs`, `menu/Intervention*.cs`, `ia/` | Assistant IA et vérification de fin d'installation |
 | `menu/theme_demarrage.py` | Génère le thème du menu de boot Ventoy (police, tuiles, `theme.txt`) |
 | `marque/accroche-live.py` | Injecte le menu Démarrer custom et la marque dans une image Live PhoenixPE (via wimlib) |
 | `marque/essai-vm.py`, `marque/essai-ventoy.py` | Banc de test QEMU headless : menu Ventoy → Windows Live → menu Démarrer |
@@ -67,21 +78,31 @@ officielle et sa licence d'usage (`scope`).
 
 ## Ce que ce dépôt ne contient pas
 
-Par respect des licences de chacun, rien de ceci n'est dans le dépôt : le script le télécharge
-pour vous, depuis la source officielle de chaque éditeur.
+Par respect des licences de chacun, ces fichiers sont à ajouter soi-même :
 
 - **Windows**, ni aucune image Live déjà construite (`.iso`/`.wim`) : propriété Microsoft.
-- **Ventoy** lui-même (`ventoy-*-windows.zip`) : à récupérer sur [ventoy.net](https://www.ventoy.net/)
-  ou son [GitHub](https://github.com/ventoy/Ventoy/releases) (GPLv3).
-- **Les outils portables** (Sysinternals, NirSoft, etc.) : certains sont gratuits pour un usage
-  personnel seulement — voir le champ `scope` de chaque entrée du catalogue avant un usage
-  professionnel.
+- **Ventoy** : `ventoy-1.1.19-windows.zip`, à télécharger sur le
+  [GitHub de Ventoy](https://github.com/ventoy/Ventoy/releases) (GPLv3) et à poser à côté de
+  `LudoTechBoot.exe`.
+- **Les outils intégrés**, dans `Kit/Outils-portables/` : `7Zip/`, `CrystalDiskInfo/`,
+  `ExplorerPP/`, `NotepadPP/`, `Rufus/rufus-4.10p.exe`, `TestDisk/`, `Wimlib/`, `WinDirStat/`.
+  Les chemins attendus sont dans `src/LudoTechBoot.cs` (`BuiltInPortables`).
+- **Les outils d'atelier** (Sysinternals, NirSoft, etc.) : certains sont gratuits pour un usage
+  personnel seulement, voir le champ `scope` du catalogue avant un usage professionnel.
+- `LudoWorkshop.exe` et `LudoLauncher.exe` : deux petits programmes compilés dont les sources ne
+  sont pas publiées ici.
+
+L'application compile sans ces fichiers, mais `LudoTechBoot.exe --self-test` échoue alors avec
+`Missing integrated workshop file`.
 
 ## Construire sa clé
 
 1. **Build** : `dotnet build -c Release` (SDK .NET 10, Windows, pour WPF/WebView2).
-2. **Outils** : `python outils/maj-outils.py` (remplit `Portables-Atelier/`).
-3. **Live** : récupérer Ventoy officiel et PhoenixPE, construire les images Live Windows avec PhoenixPE.
+2. **Outils** : ajouter les fichiers ci-dessus. `python outils/maj-outils.py` met à jour un atelier
+   `Portables-Atelier/` déjà installé ; il ne le crée pas (il lui faut un `LudoLauncher.exe`).
+3. **Live** : construire les images Live Windows avec PhoenixPE, puis mettre leurs tailles et
+   SHA-256 dans `LivePack-3.0.json` : celles du dépôt sont les miennes, les vôtres seront refusées
+   sans cette mise à jour.
 4. **Clé** : lancer `LudoTechBoot.exe` et préparer une clé USB.
 
 > ⚠️ La préparation de la clé écrase le lecteur choisi : vérifiez le bon lecteur avant de valider.
@@ -96,6 +117,12 @@ d'environnement `LUDO_TECHBOOT_APP`, `LUDO_TECHBOOT_VENTOY` et `LUDO_TECHBOOT_WI
 - `menu/theme_demarrage.py` régénère le thème du menu de démarrage Ventoy à partir de nouvelles
   polices/images.
 - `Catalogue-Objectif-180.json` peut être réduit ou complété librement.
+
+## Crédits
+
+Photo de Boulogne-sur-Mer : Woodwalker, Wikimedia Commons,
+[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), recadrée. Polices Manrope et Unbounded :
+SIL Open Font License.
 
 ## Licence
 

@@ -1,0 +1,177 @@
+{
+  "control": [
+    {
+      "VTOY_DEFAULT_MENU_MODE": "1"
+    },
+    {
+      "VTOY_TREE_VIEW_MENU_STYLE": "1"
+    },
+    {
+      "VTOY_DEFAULT_SEARCH_ROOT": "/ISO"
+    },
+    {
+      "VTOY_MENU_TIMEOUT": "0"
+    },
+    {
+      "VTOY_DEFAULT_IMAGE": "F6>0"
+    },
+    {
+      "VTOY_MENU_LANGUAGE": "fr_FR"
+    }
+  ],
+  "theme": {
+    "file": "/ventoy/ludo-v2/theme.txt",
+    "gfxmode": "1920x1080",
+    "display_mode": "GUI",
+    "ventoy_left": "4%",
+    "ventoy_top": "96%",
+    "ventoy_color": "#5d6f88",
+    "fonts": [
+      "/ventoy/ludo-v2/LudoManrope28.pf2"
+    ]
+  },
+  "menu_alias": [
+    {
+      "dir": "/ISO/01-Studio",
+      "alias": "Démarrer LUDO TechBoot"
+    },
+    {
+      "dir": "/ISO/02-Windows-PE",
+      "alias": "Récupération Windows"
+    },
+    {
+      "dir": "/ISO/03-Boot",
+      "alias": "Réparation du démarrage"
+    },
+    {
+      "dir": "/ISO/04-RAM",
+      "alias": "Test mémoire (Memtest86+)"
+    },
+    {
+      "dir": "/ISO/05-Hardware",
+      "alias": "Diagnostic matériel"
+    },
+    {
+      "dir": "/ISO/06-Disques",
+      "alias": "Disques et partitions"
+    },
+    {
+      "dir": "/ISO/07-Clonage",
+      "alias": "Sauvegarde et clonage"
+    },
+    {
+      "dir": "/ISO/08-Donnees",
+      "alias": "Récupération de données"
+    },
+    {
+      "dir": "/ISO/09-Antivirus",
+      "alias": "Antivirus hors ligne"
+    },
+    {
+      "dir": "/ISO/10-Linux",
+      "alias": "Systèmes Linux live"
+    },
+    {
+      "dir": "/ISO/11-Windows",
+      "alias": "Installation de Windows"
+    },
+    {
+      "dir": "/ISO/12-Perso",
+      "alias": "Mes images ISO"
+    },
+    {
+      "image": "/ISO/01-Studio/LudoTechBoot.iso",
+      "alias": "LUDO TechBoot · Linux live"
+    },
+    {
+      "image": "/ISO/01-Studio/LudoTechBoot-WinPE.iso",
+      "alias": "LUDO TechBoot - Secours Windows"
+    },
+    {
+      "image": "/ISO/07-Clonage/rescuezilla-2.6.2-64bit.resolute.iso",
+      "alias": "Rescuezilla - Clonage, partitions, données"
+    },
+    {
+      "image": "/ISO/11-Windows/Windows-11-Installation-et-Reparation.iso",
+      "alias": "Windows 11 - Installation / Réparation"
+    },
+    {
+      "image": "/ISO/09-Antivirus/Kaspersky-Rescue-Disk.iso",
+      "alias": "Kaspersky Rescue Disk - licence à vérifier"
+    },
+    {
+      "dir": "/ISO/02-Windows-Live",
+      "alias": "Windows Live"
+    },
+    {
+      "dir": "/ISO/02-Windows-PE/Windows-10",
+      "alias": "Windows 10 - WinRE"
+    },
+    {
+      "dir": "/ISO/02-Windows-PE/Windows-11",
+      "alias": "Windows 11 - WinRE"
+    }
+  ],
+  "menu_class": [
+    {
+      "dir": "/ISO/01-Studio",
+      "class": "outil01"
+    },
+    {
+      "dir": "/ISO/02-Windows-PE",
+      "class": "outil02"
+    },
+    {
+      "dir": "/ISO/03-Boot",
+      "class": "outil03"
+    },
+    {
+      "dir": "/ISO/04-RAM",
+      "class": "outil04"
+    },
+    {
+      "dir": "/ISO/05-Hardware",
+      "class": "outil05"
+    },
+    {
+      "dir": "/ISO/06-Disques",
+      "class": "outil06"
+    },
+    {
+      "dir": "/ISO/07-Clonage",
+      "class": "outil07"
+    },
+    {
+      "dir": "/ISO/08-Donnees",
+      "class": "outil08"
+    },
+    {
+      "dir": "/ISO/09-Antivirus",
+      "class": "outil09"
+    },
+    {
+      "dir": "/ISO/10-Linux",
+      "class": "outil10"
+    },
+    {
+      "dir": "/ISO/11-Windows",
+      "class": "outil11"
+    },
+    {
+      "dir": "/ISO/12-Perso",
+      "class": "outil12"
+    },
+    {
+      "dir": "/ISO/02-Windows-Live",
+      "class": "outil02"
+    },
+    {
+      "dir": "/ISO/02-Windows-PE/Windows-10",
+      "class": "outil02"
+    },
+    {
+      "dir": "/ISO/02-Windows-PE/Windows-11",
+      "class": "outil02"
+    }
+  ]
+}
