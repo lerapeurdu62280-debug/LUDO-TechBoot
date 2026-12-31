@@ -72,8 +72,23 @@ guide l'installation de **Linux Mint 27**.
 <img src="docs/images/outil-chromeos-linux.png" width="760" alt="Guide d'installation de ChromeOS Flex et Linux">
 </div>
 
-Ces outils sont sur ma clé, **pas dans ce dépôt** : WinDeploy Studio n'est pas publié, WinNTSetup et
-Rufus sont à récupérer chez leurs auteurs.
+### Les mettre sur sa clé : une seule commande
+
+Les trois outils sont **fournis**, rien à aller chercher à la main. Sur une clé LUDO déjà préparée :
+
+```
+python outils/outils-installation.py --cle E:
+```
+
+(remplacer `E:` par la lettre de la clé ; il faut Python 3 et le SDK .NET 10)
+
+| Outil | D'où il vient |
+|---|---|
+| WinDeploy Studio | compilé depuis [`studio/`](studio/), son code est dans ce dépôt |
+| WinNTSetup 5.4.2 (JFX) | archive distribuée par [PhoenixPE](https://github.com/PhoenixPE/PhoenixPE), SHA-256 vérifié |
+| Amorce | dernière version de [Amorce-Download](https://github.com/lerapeurdu62280-debug/Amorce-Download), SHA-256 vérifié |
+| Rufus | dernière version officielle sur [GitHub](https://github.com/pbatard/rufus), SHA-256 vérifié |
+| ChromeOS Flex | image officielle de Google (1,3 Go), SHA-256 vérifié |
 
 Le menu de démarrage de la clé propose aussi Linux Mint et **Android TV** (LineageOS TV 21, version
 communautaire non officielle). Les adresses et les empreintes SHA-256 des images sont dans la liste
@@ -112,6 +127,8 @@ officielle et sa licence d'usage (`scope`).
 | `menu/theme_demarrage.py` | Génère le thème du menu de boot Ventoy (police, tuiles, `theme.txt`) |
 | `marque/accroche-live.py` | Injecte le menu Démarrer custom et la marque dans une image Live PhoenixPE (via wimlib) |
 | `marque/essai-vm.py`, `marque/essai-ventoy.py` | Banc de test QEMU headless : menu Ventoy → Windows Live → menu Démarrer |
+| `studio/` | **WinDeploy Studio** : installation de Windows (WPF, .NET 10) |
+| `outils/outils-installation.py`, `outils/guides/` | Met les outils d'installation et leurs guides sur la clé |
 | `outils/maj-outils.py` + `Catalogue-Objectif-180.json` | Téléchargement des 180+ outils portables depuis leurs éditeurs officiels |
 | `ventoy/ludo-v2/` | Thème de démarrage Ventoy (fond, police, tuiles de sélection) |
 | `docs/ANALYSE-MEDICAT.md` | Notes de conception, comparaison avec MediCat USB |
@@ -166,7 +183,8 @@ Développé par S.O.S INFO LUDO avec l'aide de **Claude** (Anthropic), via Claud
 
 Photo de Boulogne-sur-Mer : Woodwalker, Wikimedia Commons,
 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), recadrée. Polices Manrope et Unbounded :
-SIL Open Font License.
+SIL Open Font License. WinNTSetup est un logiciel gratuit de JFX, Rufus un logiciel libre (GPLv3) de
+Pete Batard : ils sont téléchargés chez l'utilisateur, pas recopiés dans ce dépôt.
 
 ## Licence
 

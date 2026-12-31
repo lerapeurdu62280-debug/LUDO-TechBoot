@@ -1,0 +1,30 @@
+<Window x:Class="Studio" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="WinDeploy Studio" WindowStartupLocation="CenterScreen" WindowStyle="None" Background="{DynamicResource Brush.Page}" Foreground="White" MinWidth="720" MinHeight="480" AllowDrop="True">
+ <WindowChrome.WindowChrome><WindowChrome CaptionHeight="0" GlassFrameThickness="0" ResizeBorderThickness="5" CornerRadius="10"/></WindowChrome.WindowChrome>
+ <Window.Resources><ResourceDictionary><ResourceDictionary.MergedDictionaries><ResourceDictionary Source="Theme/Tokens.xaml"/></ResourceDictionary.MergedDictionaries>
+  <Style TargetType="Button">
+   <Setter Property="Foreground" Value="White"/>
+   <Setter Property="Background" Value="{DynamicResource Brush.Surface}"/>
+   <Setter Property="BorderBrush" Value="{DynamicResource Brush.Line}"/>
+   <Setter Property="FontSize" Value="23"/>
+   <Setter Property="Padding" Value="14,0"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template">
+    <Setter.Value><ControlTemplate TargetType="Button">
+     <Border CornerRadius="9" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1.5">
+      <Border Name="Surface" CornerRadius="8" Padding="{TemplateBinding Padding}">
+       <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" RecognizesAccessKey="False"/>
+      </Border>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="{DynamicResource Brush.Hover}"/></Trigger>
+      <Trigger Property="IsKeyboardFocused" Value="True"><Setter Property="BorderBrush" Value="{DynamicResource Brush.Focus}"/></Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Background" Value="{DynamicResource Brush.Pressed}"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter Property="Foreground" Value="{DynamicResource Brush.Disabled}"/><Setter Property="Background" Value="{DynamicResource Brush.Muted}"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value>
+   </Setter>
+  </Style>
+ </ResourceDictionary></Window.Resources>
+ <Viewbox Stretch="Uniform"><Canvas x:Name="Page" Width="1536" Height="1024" Background="{DynamicResource Brush.Page}"/></Viewbox>
+</Window>
+

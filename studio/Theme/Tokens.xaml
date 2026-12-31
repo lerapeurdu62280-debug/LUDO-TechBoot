@@ -1,0 +1,9 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <SolidColorBrush x:Key="Brush.Line" Color="#8294AC"/>
+ <SolidColorBrush x:Key="Brush.Hover" Color="#2346C8FF"/>
+ <SolidColorBrush x:Key="Brush.Surface" Color="#182333"/>
+ <SolidColorBrush x:Key="Brush.Muted" Color="#17202F"/>
+ <SolidColorBrush x:Key="Brush.Page" Color="#0C121C"/>
+ <SolidColorBrush x:Key="Brush.Pressed" Color="#483B96FF"/>
+ <SolidColorBrush x:Key="Brush.Focus" Color="#51D8FF"/>
+ <SolidColorBrush x:Key="Brush.Disabled" Color="#B4C3D7"/></ResourceDictionary>

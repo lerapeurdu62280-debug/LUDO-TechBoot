@@ -9,6 +9,8 @@
     <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
     <ApplicationIcon>Kit\LUDO-TechBoot.ico</ApplicationIcon>
     <NoWarn>$(NoWarn);CS8632</NoWarn>
+    <!-- studio\ (WinDeploy Studio) et outils\ sont des programmes à part, compilés par outils\outils-installation.py -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);studio\**;outils\**</DefaultItemExcludes>
   </PropertyGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
