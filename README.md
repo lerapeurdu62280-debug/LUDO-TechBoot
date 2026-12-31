@@ -39,12 +39,45 @@ propre** abonnement ou ta clé API. Installation : [`ia/README.md`](ia/README.md
 <img src="docs/images/assistant.png" width="760" alt="Assistant IA : sauvegarde client">
 </div>
 
-## Installation de systèmes
+## Installation de systèmes : trois outils intégrés
 
-Une rubrique du menu de démarrage regroupe les installations : Windows, **Linux Mint 27** et
-**Android TV** (LineageOS TV 21, version communautaire non officielle). L'image de récupération
-**ChromeOS Flex** est rangée sur la clé, à écrire avec Rufus. Les adresses et les empreintes SHA-256
-des trois images sont dans la liste `IMAGES` de [`outils/maj-outils.py`](outils/maj-outils.py).
+Dans le menu Démarrer du Live, la rubrique « Installation de systèmes » réunit trois outils. Chacun
+ouvre à côté de lui un guide pas à pas pour le technicien.
+
+### 1. Installer Windows
+
+**WinDeploy Studio**, mon application : image ISO/WIM/ESD, disque de destination, pilotes,
+personnalisation et profils. Il s'appuie sur WinNTSetup, aussi proposé seul dans la rubrique.
+
+<div align="center">
+<img src="docs/images/outil-windows.png" width="760" alt="WinDeploy Studio dans le Windows Live">
+</div>
+
+### 2. Amorce (Android TV)
+
+Prépare une clé Android TV avec les applications, le Wi-Fi et le logo du client. Amorce est
+[gratuit et disponible à part](https://github.com/lerapeurdu62280-debug/Amorce-Download).
+
+<div align="center">
+<img src="docs/images/outil-android-tv.png" width="760" alt="Amorce : composer une clé Android TV">
+<br><sub>Capture avec des données d'exemple</sub>
+</div>
+
+### 3. Installer ChromeOS et Linux
+
+Ouvre Rufus sur l'image **ChromeOS Flex** rangée sur la clé, pour l'écrire sur une deuxième clé, et
+guide l'installation de **Linux Mint 27**.
+
+<div align="center">
+<img src="docs/images/outil-chromeos-linux.png" width="760" alt="Guide d'installation de ChromeOS Flex et Linux">
+</div>
+
+Ces outils sont sur ma clé, **pas dans ce dépôt** : WinDeploy Studio n'est pas publié, WinNTSetup et
+Rufus sont à récupérer chez leurs auteurs.
+
+Le menu de démarrage de la clé propose aussi Linux Mint et **Android TV** (LineageOS TV 21, version
+communautaire non officielle). Les adresses et les empreintes SHA-256 des images sont dans la liste
+`IMAGES` de [`outils/maj-outils.py`](outils/maj-outils.py).
 
 ## Catalogue d'outils
 
