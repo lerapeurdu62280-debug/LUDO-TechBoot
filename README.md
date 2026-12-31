@@ -120,6 +120,8 @@ d'environnement `LUDO_TECHBOOT_APP`, `LUDO_TECHBOOT_VENTOY` et `LUDO_TECHBOOT_WI
 
 ## Crédits
 
+Développé par S.O.S INFO LUDO avec l'aide de **Claude** (Anthropic), via Claude Code.
+
 Photo de Boulogne-sur-Mer : Woodwalker, Wikimedia Commons,
 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), recadrée. Polices Manrope et Unbounded :
 SIL Open Font License.
