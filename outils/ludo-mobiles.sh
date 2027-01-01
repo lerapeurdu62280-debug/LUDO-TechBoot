@@ -148,6 +148,22 @@ Le guide s'ouvre, choisis l'appareil et sa version : $GUIDE/get-started/" ;;
 guide() { xdg-open "$1" >/dev/null 2>&1 & }
 sideload() { guide "$1"; iloader >/dev/null 2>&1 & }
 
+everpwnage() {
+    etapes "Lancer" "EVERPWNAGE : jailbreak en .ipa pour puces 32 bits (A4, A5, A6), iOS 7.0 à 9.3.6.
+Depuis ce PC, avec Legacy iOS Kit.
+
+AVANT : sauvegarde les données de l'appareil.
+
+1. Branche l'appareil, ALLUMÉ NORMALEMENT (pas en DFU), version d'iOS 6 ou plus.
+2. « Lancer » ouvre Legacy iOS Kit.
+3. Flèches jusqu'à « Sideload IPA », puis Entrée.
+4. « Select IPA », choisis EverPwnage.ipa dans le dossier personnel.
+5. « Install IPA using Plumesign » (recommandé) : demande l'identifiant Apple du client.
+   Envoyé à Apple seulement, pour signer l'app.
+6. Ouvre l'app EverPwnage sur l'appareil et suis ses instructions." \
+    && terminal 'cd "$HOME/Legacy-iOS-Kit" && ./restore.sh'
+}
+
 jailbreak() {
     local type="" version="" code entete
     if etapes "Détecter l'appareil" "Branche l'iPhone ou l'iPad, allumé et déverrouillé, puis touche « Se fier » sur son écran.
@@ -291,6 +307,7 @@ while choix=$(zenity --list --title="$TITRE" --width=780 --height=660 --text="Do
     --column=id --column="Que veux-tu faire ?" --column="Appareil" \
     jailbreak "Jailbreak, pas à pas (lit l'appareil branché)"  "iPhone, iPad" \
     legacy    "Rétrograder ou restaurer un vieil appareil"    "iPhone, iPad (Legacy iOS Kit)" \
+    everpwnage "Jailbreak en .ipa : A4, A5, A6, iOS 7.0-9.3.6"  "iPhone, iPad (EverPwnage)" \
     orchard   "Installer Linux (pas sur tous les modèles)"    "iPhone, iPad (Orchard)" \
     iloader   "Installer une application (sideload)"          "iPhone, iPad (iloader)" \
     ifiche    "Fiche de l'appareil"                           "iPhone, iPad" \
@@ -307,6 +324,7 @@ while choix=$(zenity --list --title="$TITRE" --width=780 --height=660 --text="Do
     jailbreak) jailbreak ;;
     orchard) orchard app & ;;
     legacy) terminal 'cd "$HOME/Legacy-iOS-Kit" && ./restore.sh' ;;
+    everpwnage) everpwnage ;;
     iloader) iloader >/dev/null 2>&1 & ;;
     ifiche) terminal 'idevicepair pair; ideviceinfo | grep -E "^(DeviceName|ProductType|ProductVersion|SerialNumber|InternationalMobileEquipmentIdentity|ActivationState):"' ;;
     isauve) d=$(dossier "Où ranger la sauvegarde ?") && terminal 'df -h "$1" | tail -1; idevicepair pair && idevicebackup2 backup --full "$1"' "$d" ;;

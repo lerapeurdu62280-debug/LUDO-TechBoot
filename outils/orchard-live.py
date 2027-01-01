@@ -94,11 +94,12 @@ monter() {
     chroot "$R" apt-get $APT -q update
 }
 
-# $1 = iloader.deb, $2 = Magisk.apk, $3 = ludo-mobiles.sh
+# $1 = iloader.deb, $2 = Magisk.apk, $3 = ludo-mobiles.sh, $IPA = EverPwnage.ipa
 ajouter() {
     cp "$1" "$R/run/iloader.deb"
     chroot "$R" apt-get $APT -q -y --no-install-recommends install /run/iloader.deb
     install -D -m 644 "$2" "$R/opt/magisk/Magisk.apk"
+    install -D -m 644 "$IPA" "$R/etc/skel/EverPwnage.ipa"
     for o in mtkclient edl; do
         [ -d "$R/opt/$o" ] || chroot "$R" git clone -q --depth 1 "https://github.com/bkerler/$o" "/opt/$o"
         chroot "$R" python3 -m venv "/opt/$o/venv"
@@ -118,7 +119,7 @@ fermer() { chroot "$R" apt-get clean; rm -rf "$R"/var/lib/apt/lists/* "$R/usr/sb
 """
 
 # $1 = Orchard, $2 = dossier des fichiers, $3 = image à créer, $4 = taille, $5 = ISO Lubuntu, $6 = palera1n,
-# $7 = paquets, $8 = iloader.deb, $9 = Magisk.apk
+# $7 = paquets, $8 = iloader.deb, $9 = Magisk.apk, $IPA = EverPwnage.ipa (variable d'environnement : $1..$9 sont déjà pris)
 FABRIQUER = MONTER + r"""mkdir -p "$W/work" "$W/tar" "$W/img/upper"
 U=$W/img/upper
 monter "$5" "$U" "$W/work"
@@ -171,7 +172,7 @@ echo ok
 """
 
 # Ajoute les nouveautés à une persistance existante : ses fichiers restent.
-# $1 = image, $2 = ISO Lubuntu, $3 = iloader.deb, $4 = Magisk.apk, $5 = ludo-mobiles.sh, $6 = paquets
+# $1 = image, $2 = ISO Lubuntu, $3 = iloader.deb, $4 = Magisk.apk, $5 = ludo-mobiles.sh, $6 = paquets, $IPA = EverPwnage.ipa
 METTRE_A_JOUR = MONTER + r"""mount -o loop "$1" "$W/persist"
 mkdir -p "$W/persist/work-maj"
 monter "$2" "$W/persist/upper" "$W/persist/work-maj"
@@ -188,11 +189,13 @@ echo ok
 
 
 def telechargements():
-    """(iloader.deb, Magisk.apk) : dernières versions publiées, empreintes contrôlées."""
+    """(iloader.deb, Magisk.apk, EverPwnage.ipa) : dernières versions publiées, empreintes contrôlées."""
     url, sha = version_github("nab138/iloader", r"iloader-linux-amd64\.deb")
     iloader = telecharger(url, "iloader.deb", sha)
     url, sha = version_github("topjohnwu/Magisk", r"Magisk-v[0-9.]+\.apk")
-    return iloader, telecharger(url, "Magisk.apk", sha)
+    magisk = telecharger(url, "Magisk.apk", sha)
+    url, sha = version_github("LukeZGD/EverPwnage", r"EverPwnage-v[0-9.]+\.ipa")
+    return iloader, magisk, telecharger(url, "EverPwnage.ipa", sha)
 
 
 def copie_iso(iso):
@@ -203,9 +206,11 @@ def copie_iso(iso):
     return copie
 
 
-def wsl(script, nom, *arguments):
+def wsl(script, nom, *arguments, variables=None):
     (CACHE / nom).write_text(script, encoding="utf-8", newline="\n")
-    subprocess.run(["wsl.exe", "-u", "root", "--exec", "bash", wsl_chemin(CACHE / nom), *arguments], check=True)
+    commande = "".join(f"{cle}={valeur} " for cle, valeur in (variables or {}).items())
+    commande += " ".join(["bash", wsl_chemin(CACHE / nom), *arguments])
+    subprocess.run(["wsl.exe", "-u", "root", "--exec", "sh", "-c", commande], check=True)
 
 
 def mettre_a_jour(cle):
@@ -215,11 +220,12 @@ def mettre_a_jour(cle):
     menu = CACHE / "ludo-mobiles.sh"
     menu.write_text((ICI / "ludo-mobiles.sh").read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
     iso = copie_iso(trouver_iso(cle))
-    iloader, magisk = telechargements()
+    iloader, magisk, ipa = telechargements()
     try:
         print("copie de la persistance de la clé", flush=True)
         shutil.copyfile(cible, copie)
-        wsl(METTRE_A_JOUR, "mettre-a-jour.sh", *map(wsl_chemin, (copie, iso, iloader, magisk, menu)), PAQUETS)
+        wsl(METTRE_A_JOUR, "mettre-a-jour.sh", *map(wsl_chemin, (copie, iso, iloader, magisk, menu)), PAQUETS,
+            variables={"IPA": wsl_chemin(ipa)})
         print("recopie sur la clé", flush=True)
         shutil.copyfile(copie, neuve)
         assert filecmp.cmp(copie, neuve, shallow=False), "la copie sur la clé diffère"
@@ -281,9 +287,10 @@ def fabriquer(iso):
     copie = copie_iso(iso)
     url, sha = version_github("palera1n/palera1n", "palera1n-linux-x86_64")
     palera1n = telecharger(url, "palera1n", sha)
-    iloader, magisk = telechargements()
+    iloader, magisk, ipa = telechargements()
     wsl(FABRIQUER, "fabriquer.sh", *map(wsl_chemin, (orchard(), textes, DAT)), TAILLE,
-        wsl_chemin(copie), wsl_chemin(palera1n), PAQUETS, wsl_chemin(iloader), wsl_chemin(magisk))
+        wsl_chemin(copie), wsl_chemin(palera1n), PAQUETS, wsl_chemin(iloader), wsl_chemin(magisk),
+        variables={"IPA": wsl_chemin(ipa)})
 
 
 def trouver_iso(cle):
