@@ -2,11 +2,13 @@
 
   python orchard-live.py --cle H:             fabrique puis pose sur la clé (il faut WSL et Internet)
   python orchard-live.py --cle H: --refaire   refabrique, et ÉCRASE la persistance de la clé (ses fichiers sont perdus)
+  python orchard-live.py --cle H: --maj       ajoute les nouveautés à la persistance de la clé, fichiers gardés
 
-Dedans : Orchard, Legacy iOS Kit, palera1n, libimobiledevice, adb, fastboot, scrcpy, heimdall et le menu ludo-mobiles.sh.
+Dedans : Orchard, Legacy iOS Kit, palera1n, iloader, libimobiledevice, adb, fastboot, scrcpy, heimdall, mtkclient, edl,
+Magisk et le menu ludo-mobiles.sh.
 Ce sont des programmes Linux : le Live Windows ne peut pas les faire tourner.
 """
-import hashlib, json, re, shutil, subprocess, sys, tarfile, time, urllib.request
+import filecmp, hashlib, json, re, shutil, subprocess, sys, tarfile, time, urllib.request
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
@@ -52,46 +54,76 @@ def raccourci(nom, commande, extra="", icone="orchard"):
 
 # Paquets ajoutés à Lubuntu : les dépendances de Legacy iOS Kit (lues dans son restore.sh), puis iPhone et Android.
 PAQUETS = ("aria2 ca-certificates curl git libssl3 libzstd1 openssh-client patch python3 sshfs unzip usbmuxd usbutils "
-           "xxd zenity zip zlib1g libimobiledevice-utils ifuse ideviceinstaller adb fastboot scrcpy heimdall-flash")
+           "xxd zenity zip zlib1g libimobiledevice-utils ifuse ideviceinstaller adb fastboot scrcpy heimdall-flash "
+           "python3-venv libusb-1.0-0")
 
-# Exécuté dans WSL : $1 = Orchard, $2 = dossier des fichiers, $3 = image à créer, $4 = taille,
-# $5 = ISO Lubuntu, $6 = palera1n, $7 = paquets.
-# Les paquets sont installés dans le vrai système du Live (superposition), puis seul l'écart va dans la persistance.
-FABRIQUER = r"""set -eu
+# Morceaux de shell exécutés dans WSL. Les paquets sont installés dans le vrai système du Live (superposition),
+# puis seul l'écart va dans la persistance.
+MONTER = r"""set -eu
 umask 022
 W=/root/orchard-live
 R=$W/root
-nettoyer() { for m in "$R/dev" "$R/proc" "$R/sys" "$R/run" "$R" "$W/l1" "$W/l2" "$W/l3" "$W/iso"; do
+nettoyer() { for m in "$R/dev" "$R/proc" "$R/sys" "$R/run" "$R" "$W/l1" "$W/l2" "$W/l3" "$W/iso" "$W/persist"; do
     if mountpoint -q "$m"; then umount -R "$m" || umount -l "$m"; fi; done; }
 nettoyer; rm -rf "$W"
 trap nettoyer EXIT
-mkdir -p "$W/iso" "$W/l1" "$W/l2" "$W/l3" "$W/work" "$R" "$W/tar" "$W/img/upper"
-U=$W/img/upper
-mount -o loop,ro "$5" "$W/iso"
-mount -o loop,ro "$W/iso/casper/minimal.squashfs" "$W/l1"
-mount -o loop,ro "$W/iso/casper/minimal.standard.squashfs" "$W/l2"
-mount -o loop,ro "$W/iso/casper/minimal.standard.live.squashfs" "$W/l3"
-mount -t overlay overlay -o "lowerdir=$W/l3:$W/l2:$W/l1,upperdir=$U,workdir=$W/work,metacopy=off,redirect_dir=off" "$R"
-mount -t proc proc "$R/proc"
-mount --rbind /sys "$R/sys"; mount --make-rslave "$R/sys"
-mount --rbind /dev "$R/dev"; mount --make-rslave "$R/dev"
-mount -t tmpfs tmpfs "$R/run"
-# Réseau dans le chroot, sans rien écrire dans l'image.
-if [ -L "$R/etc/resolv.conf" ]; then mkdir -p "$R/run/systemd/resolve"; cp /etc/resolv.conf "$R/run/systemd/resolve/stub-resolv.conf"
-else mount --bind /etc/resolv.conf "$R/etc/resolv.conf"; fi
-printf '#!/bin/sh\nexit 101\n' > "$R/usr/sbin/policy-rc.d"; chmod 755 "$R/usr/sbin/policy-rc.d"
+mkdir -p "$W/iso" "$W/l1" "$W/l2" "$W/l3" "$R" "$W/persist"
 export DEBIAN_FRONTEND=noninteractive
-# Le Live ne déclare que son CD comme source : dépôts officiels Ubuntu, le temps de l'installation seulement.
-. "$R/etc/os-release"
-for s in "$VERSION_CODENAME" "$VERSION_CODENAME-updates" "$VERSION_CODENAME-security"; do
-    echo "deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] http://archive.ubuntu.com/ubuntu $s main restricted universe multiverse"
-done > "$R/run/ludo.list"
 APT="-o Dir::Etc::sourcelist=/run/ludo.list -o Dir::Etc::sourceparts=-"
-chroot "$R" apt-get $APT -q update
+
+# $1 = ISO Lubuntu, $2 = couche modifiable, $3 = dossier de travail d'overlay
+monter() {
+    mount -o loop,ro "$1" "$W/iso"
+    mount -o loop,ro "$W/iso/casper/minimal.squashfs" "$W/l1"
+    mount -o loop,ro "$W/iso/casper/minimal.standard.squashfs" "$W/l2"
+    mount -o loop,ro "$W/iso/casper/minimal.standard.live.squashfs" "$W/l3"
+    mount -t overlay overlay -o "lowerdir=$W/l3:$W/l2:$W/l1,upperdir=$2,workdir=$3,metacopy=off,redirect_dir=off" "$R"
+    mount -t proc proc "$R/proc"
+    mount --rbind /sys "$R/sys"; mount --make-rslave "$R/sys"
+    mount --rbind /dev "$R/dev"; mount --make-rslave "$R/dev"
+    mount -t tmpfs tmpfs "$R/run"
+    # Réseau dans le chroot, sans rien écrire dans l'image.
+    if [ -L "$R/etc/resolv.conf" ]; then mkdir -p "$R/run/systemd/resolve"; cp /etc/resolv.conf "$R/run/systemd/resolve/stub-resolv.conf"
+    else mount --bind /etc/resolv.conf "$R/etc/resolv.conf"; fi
+    printf '#!/bin/sh\nexit 101\n' > "$R/usr/sbin/policy-rc.d"; chmod 755 "$R/usr/sbin/policy-rc.d"
+    # Le Live ne déclare que son CD comme source : dépôts officiels Ubuntu, le temps de l'installation seulement.
+    ( . "$R/etc/os-release"
+      for s in "$VERSION_CODENAME" "$VERSION_CODENAME-updates" "$VERSION_CODENAME-security"; do
+          echo "deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] http://archive.ubuntu.com/ubuntu $s main restricted universe multiverse"
+      done > "$R/run/ludo.list" )
+    chroot "$R" apt-get $APT -q update
+}
+
+# $1 = iloader.deb, $2 = Magisk.apk, $3 = ludo-mobiles.sh
+ajouter() {
+    cp "$1" "$R/run/iloader.deb"
+    chroot "$R" apt-get $APT -q -y --no-install-recommends install /run/iloader.deb
+    install -D -m 644 "$2" "$R/opt/magisk/Magisk.apk"
+    for o in mtkclient edl; do
+        [ -d "$R/opt/$o" ] || chroot "$R" git clone -q --depth 1 "https://github.com/bkerler/$o" "/opt/$o"
+        chroot "$R" python3 -m venv "/opt/$o/venv"
+        grep -vE '^(pyside6|shiboken6|flake8)' "$R/opt/$o/requirements.txt" > "$R/run/$o.txt"
+        chroot "$R" "/opt/$o/venv/bin/pip" install -q --no-cache-dir -r "/run/$o.txt"
+        c=$o; if [ $o = mtkclient ]; then c=mtk; fi
+        printf '#!/bin/sh\nexec /opt/%s/venv/bin/python /opt/%s/%s.py "$@"\n' $o $o $c > "$R/usr/local/bin/$c"
+        chmod 755 "$R/usr/local/bin/$c"
+        chroot "$R" "$c" --help >/dev/null
+    done
+    install -m 755 "$3" "$R/usr/local/bin/ludo-mobiles"
+    chroot "$R" /usr/local/bin/ludo-mobiles --essai
+    for c in iloader mtk edl; do chroot "$R" sh -c "command -v $c" >/dev/null || { echo "absent : $c"; exit 1; }; done
+}
+
+fermer() { chroot "$R" apt-get clean; rm -rf "$R"/var/lib/apt/lists/* "$R/usr/sbin/policy-rc.d"; }
+"""
+
+# $1 = Orchard, $2 = dossier des fichiers, $3 = image à créer, $4 = taille, $5 = ISO Lubuntu, $6 = palera1n,
+# $7 = paquets, $8 = iloader.deb, $9 = Magisk.apk
+FABRIQUER = MONTER + r"""mkdir -p "$W/work" "$W/tar" "$W/img/upper"
+U=$W/img/upper
+monter "$5" "$U" "$W/work"
 chroot "$R" apt-get $APT -q -y --no-install-recommends install $7
 if chroot "$R" apt-cache $APT show idevicerestore >/dev/null 2>&1; then chroot "$R" apt-get $APT -q -y --no-install-recommends install idevicerestore; fi
-chroot "$R" apt-get clean
-rm -rf "$R"/var/lib/apt/lists/* "$R/usr/sbin/policy-rc.d"
 
 # Legacy iOS Kit : dans le dossier personnel (il y écrit), dépendances déjà là (saved/firstrun). Le dépôt et non le zip
 # publié : ce dernier n'a pas de numéro de version et redemande une mise à jour à chaque lancement.
@@ -112,7 +144,6 @@ ln -sf /dev/null "$R/etc/systemd/system/ModemManager.service"
 ln -sf /dev/null "$R/etc/systemd/system/fwupd.service"
 
 # Le menu maison : sur le bureau et ouvert au démarrage.
-install -m 755 "$2/ludo-mobiles.sh" "$R/usr/local/bin/ludo-mobiles"
 install -m 644 "$2/mobiles.desktop" "$R/usr/local/share/applications/ludo-mobiles.desktop"
 install -m 755 "$2/mobiles.desktop" "$R/etc/skel/Desktop/ludo-mobiles.desktop"
 install -m 644 "$2/mobiles.desktop" "$R/etc/xdg/autostart/ludo-mobiles.desktop"
@@ -124,6 +155,8 @@ for f in "$R"/etc/xdg/xdg-Lubuntu/pcmanfm-qt/lxqt/settings.conf "$R"/etc/skel/.c
     if grep -q '^\[Behavior\]' "$f"; then sed -i '/^\[Behavior\]/a QuickExec=true' "$f"; else printf '\n[Behavior]\nQuickExec=true\n' >> "$f"; fi
     echo "QuickExec : ${f#$R}"
 done
+ajouter "$8" "$9" "$2/ludo-mobiles.sh"
+fermer
 for p in orchard palera1n adb fastboot scrcpy heimdall idevicebackup2 ideviceinfo zenity qterminal ludo-mobiles; do
     chroot "$R" sh -c "command -v $p" >/dev/null || { echo "absent : $p"; exit 1; }
 done
@@ -136,6 +169,66 @@ du -sh "$U"
 rm -rf "$W"
 echo ok
 """
+
+# Ajoute les nouveautés à une persistance existante : ses fichiers restent.
+# $1 = image, $2 = ISO Lubuntu, $3 = iloader.deb, $4 = Magisk.apk, $5 = ludo-mobiles.sh, $6 = paquets
+METTRE_A_JOUR = MONTER + r"""mount -o loop "$1" "$W/persist"
+mkdir -p "$W/persist/work-maj"
+monter "$2" "$W/persist/upper" "$W/persist/work-maj"
+chroot "$R" apt-get $APT -q -y --no-install-recommends install $6
+ajouter "$3" "$4" "$5"
+fermer
+for m in "$R/dev" "$R/proc" "$R/sys" "$R/run" "$R"; do if mountpoint -q "$m"; then umount -R "$m" || umount -l "$m"; fi; done
+rm -rf "$W/persist/work-maj"
+nettoyer
+e2fsck -fn "$1" >/dev/null
+rm -rf "$W"
+echo ok
+"""
+
+
+def telechargements():
+    """(iloader.deb, Magisk.apk) : dernières versions publiées, empreintes contrôlées."""
+    url, sha = version_github("nab138/iloader", r"iloader-linux-amd64\.deb")
+    iloader = telecharger(url, "iloader.deb", sha)
+    url, sha = version_github("topjohnwu/Magisk", r"Magisk-v[0-9.]+\.apk")
+    return iloader, telecharger(url, "Magisk.apk", sha)
+
+
+def copie_iso(iso):
+    # Copie locale de l'ISO : WSL la lit bien plus vite que sur la clé.
+    copie = CACHE / iso.name
+    if not copie.exists() or copie.stat().st_size != iso.stat().st_size:
+        shutil.copyfile(iso, copie)
+    return copie
+
+
+def wsl(script, nom, *arguments):
+    (CACHE / nom).write_text(script, encoding="utf-8", newline="\n")
+    subprocess.run(["wsl.exe", "-u", "root", "--exec", "bash", wsl_chemin(CACHE / nom), *arguments], check=True)
+
+
+def mettre_a_jour(cle):
+    cible = Path(cle + "/") / "persistence" / "orchard.dat"
+    assert cible.exists(), "pas de persistance sur la clé : lancer sans --maj"
+    copie, neuve = CACHE / "orchard.dat.cle", cible.with_name("orchard.dat.new")
+    menu = CACHE / "ludo-mobiles.sh"
+    menu.write_text((ICI / "ludo-mobiles.sh").read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
+    iso = copie_iso(trouver_iso(cle))
+    iloader, magisk = telechargements()
+    try:
+        print("copie de la persistance de la clé", flush=True)
+        shutil.copyfile(cible, copie)
+        wsl(METTRE_A_JOUR, "mettre-a-jour.sh", *map(wsl_chemin, (copie, iso, iloader, magisk, menu)), PAQUETS)
+        print("recopie sur la clé", flush=True)
+        shutil.copyfile(copie, neuve)
+        assert filecmp.cmp(copie, neuve, shallow=False), "la copie sur la clé diffère"
+        neuve.replace(cible)
+        print("clé mise à jour")
+    finally:
+        # Cette copie contient les fichiers de l'utilisateur : elle ne reste pas sur le PC.
+        copie.unlink(missing_ok=True)
+        neuve.unlink(missing_ok=True)
 
 
 def wsl_chemin(p):
@@ -179,23 +272,18 @@ def orchard():
 def fabriquer(iso):
     textes = CACHE / "fichiers"
     textes.mkdir(parents=True, exist_ok=True)
-    (CACHE / "fabriquer.sh").write_text(FABRIQUER, encoding="utf-8", newline="\n")
     menu = raccourci("Téléphones et tablettes", "ludo-mobiles", icone="phone")
     for nom, texte in (("mobiles.desktop", menu),
                        ("clavier.desktop", raccourci("Clavier français", "setxkbmap fr", "NoDisplay=true\n")),
                        ("ludo-mobiles.sh", (ICI / "ludo-mobiles.sh").read_text(encoding="utf-8")),
                        ("60-orchard-installer.rules", regles())):
         (textes / nom).write_text(texte, encoding="utf-8", newline="\n")
-    # Copie locale de l'ISO : WSL la lit bien plus vite que sur la clé.
-    copie = CACHE / iso.name
-    if not copie.exists() or copie.stat().st_size != iso.stat().st_size:
-        shutil.copyfile(iso, copie)
+    copie = copie_iso(iso)
     url, sha = version_github("palera1n/palera1n", "palera1n-linux-x86_64")
     palera1n = telecharger(url, "palera1n", sha)
-    chemins = [orchard(), textes, DAT]
-    subprocess.run(["wsl.exe", "-u", "root", "--exec", "bash", wsl_chemin(CACHE / "fabriquer.sh"),
-                    *map(wsl_chemin, chemins), TAILLE, wsl_chemin(copie), wsl_chemin(palera1n), PAQUETS],
-                   check=True)
+    iloader, magisk = telechargements()
+    wsl(FABRIQUER, "fabriquer.sh", *map(wsl_chemin, (orchard(), textes, DAT)), TAILLE,
+        wsl_chemin(copie), wsl_chemin(palera1n), PAQUETS, wsl_chemin(iloader), wsl_chemin(magisk))
 
 
 def trouver_iso(cle):
@@ -236,9 +324,11 @@ def poser(cle):
 
 if __name__ == "__main__":
     assert regles().count("\n") == 21, "règles USB incomplètes"
-    assert "--cle" in sys.argv, "usage : python orchard-live.py --cle H: [--refaire]"
+    assert "--cle" in sys.argv, "usage : python orchard-live.py --cle H: [--refaire | --maj]"
     CLE = sys.argv[sys.argv.index("--cle") + 1]
     CACHE.mkdir(parents=True, exist_ok=True)
+    if "--maj" in sys.argv:
+        sys.exit(mettre_a_jour(CLE))
     if "--refaire" in sys.argv or not DAT.exists():
         fabriquer(trouver_iso(CLE))
     poser(CLE)
