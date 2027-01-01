@@ -103,7 +103,7 @@ ajouter() {
     # etc/skel n'atteint que les comptes créés après coup : le copier aussi dans ceux qui existent déjà.
     for h in "$R"/home/*/; do
         [ -d "$h" ] || continue
-        p=$(stat -c '%U:%G' "$h")
+        p=$(stat -c '%u:%g' "$h")
         install -m 644 "$IPA" "$h/EverPwnage.ipa"
         chown "$p" "$h/EverPwnage.ipa"
     done
