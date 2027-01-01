@@ -39,56 +39,104 @@ propre** abonnement ou ta clé API. Installation : [`ia/README.md`](ia/README.md
 <img src="docs/images/assistant.png" width="760" alt="Assistant IA : sauvegarde client">
 </div>
 
-## Installation de systèmes : trois outils intégrés
+## Téléphones et tablettes
 
-Dans le menu Démarrer du Live, la rubrique « Installation de systèmes » réunit trois outils. Chacun
-ouvre à côté de lui un guide pas à pas pour le technicien.
+### LUDO Mobiles, dans le Windows Live (et sur n'importe quel PC Windows)
 
-### 1. Installer Windows
+- **Android branché** : fiche avec batterie, température et stockage, copie des photos et documents du client, écran
+  piloté depuis le PC (utile quand le tactile est mort), installation d'un `.apk`, fiche client à imprimer,
+  redémarrage en recovery ou bootloader.
+- **Sauvegardes iPhone et iPad** : il les retrouve sur tous les disques, même celui d'un PC en panne, les copie et
+  ressort les photos et vidéos.
 
-**WinDeploy Studio**, mon application : image ISO/WIM/ESD, disque de destination, pilotes,
-personnalisation et profils. Il s'appuie sur WinNTSetup, aussi proposé seul dans la rubrique.
+<div align="center">
+<img src="docs/images/mobiles-android.png" width="760" alt="LUDO Mobiles : fiche d'un appareil Android">
+<img src="docs/images/mobiles-iphone.png" width="760" alt="LUDO Mobiles : sauvegardes iPhone et iPad">
+<br><sub>Captures avec des données d'exemple</sub>
+</div>
+
+### Lubuntu « Téléphones et tablettes », au démarrage de la clé
+
+Un iPhone branché ne se traite pas dans un Windows Live. La clé ajoute un Lubuntu avec persistance et un menu en
+français : [Orchard](https://github.com/OrchardLinux/tools) (Linux sur iPad et iPhone),
+[Legacy iOS Kit](https://github.com/LukeZGD/Legacy-iOS-Kit) (rétrograder, restaurer, jailbreaker les appareils
+32 bits comme l'iPad 2), [palera1n](https://github.com/palera1n/palera1n) (A8 à A11, iOS 15 et plus), fiche et
+sauvegarde iPhone, écran et copie Android, `adb`, `fastboot`, `heimdall`.
+
+```
+python outils/orchard-live.py --cle E:
+```
+
+Il faut WSL et Internet. Lubuntu est téléchargé s'il n'est pas sur la clé. Ensuite, dans LUDO TechBoot,
+**Actualiser le menu de démarrage**. Au premier démarrage de Lubuntu, choisissez **Français**.
+
+À savoir :
+
+- Orchard, Legacy iOS Kit et palera1n sont des programmes tiers, **en anglais**.
+- Orchard ne prend pas en charge tous les appareils : consultez
+  [sa table](https://github.com/OrchardLinux/orchard/blob/HEAD/docs/compatibility.md) avant (l'iPad 2, par exemple,
+  ne s'installe pas encore).
+- `--refaire` refabrique le Live et **efface les fichiers enregistrés** dans celui de la clé.
+
+## Pilotes automatiques dans le Windows Live
+
+Au démarrage du Live, les pilotes qui manquent (réseau, Wi-Fi, disques, USB, pavé tactile) s'installent seuls
+depuis la clé avec [Snappy Driver Installer Origin](https://www.glenn.delahoy.com/snappy-driver-installer-origin/).
+Un bouton **Pilotes** du menu relance l'installation. Pilotes (environ 3,5 Go) à poser une fois :
+
+```
+python outils/pilotes.py --cle E:
+```
+
+Il faut `aria2c` (`winget install aria2.aria2`).
+
+## Installation de systèmes
+
+Dans le menu Démarrer du Live, la rubrique « Installation de systèmes ». Chaque guide pas à pas est **dans son
+logiciel**, onglet « Guide ».
+
+### Installer Windows
+
+**WinDeploy Studio**, mon application : image ISO/WIM/ESD, disque de destination, pilotes, personnalisation et
+profils. Il s'appuie sur WinNTSetup, aussi proposé seul.
 
 <div align="center">
 <img src="docs/images/outil-windows.png" width="760" alt="WinDeploy Studio dans le Windows Live">
 </div>
 
-### 2. Amorce (Android TV)
+### Amorce : Android TV, Linux et ChromeOS Flex
 
-Prépare une clé Android TV avec les applications, le Wi-Fi et le logo du client. Amorce est
-[gratuit et disponible à part](https://github.com/lerapeurdu62280-debug/Amorce-Download).
+[Amorce](https://github.com/lerapeurdu62280-debug/Amorce-Download), gratuit, écrit une deuxième clé sans autre
+logiciel : Windows sur mesure, Android TV, Android 17, console rétro, et maintenant **Linux Mint, Zorin, Ubuntu,
+Lubuntu, ChromeOS Flex, Debian ou Fedora**. L'image officielle est vérifiée (SHA-256), écrite puis relue.
+
+<div align="center">
+<img src="docs/images/outil-chromeos-linux.png" width="760" alt="Amorce : choisir le système Linux ou ChromeOS à écrire">
+<br><sub>Capture avec des données d'exemple</sub>
+</div>
 
 <div align="center">
 <img src="docs/images/outil-android-tv.png" width="760" alt="Amorce : composer une clé Android TV">
 <br><sub>Capture avec des données d'exemple</sub>
 </div>
 
-### 3. Installer ChromeOS et Linux
-
-Ouvre Rufus sur l'image **ChromeOS Flex** rangée sur la clé, pour l'écrire sur une deuxième clé, et
-guide l'installation de **Linux Mint 27**.
-
-<div align="center">
-<img src="docs/images/outil-chromeos-linux.png" width="760" alt="Guide d'installation de ChromeOS Flex et Linux">
-</div>
-
 ### Les mettre sur sa clé : une seule commande
 
-Les trois outils sont **fournis**, rien à aller chercher à la main. Sur une clé LUDO déjà préparée :
+Les outils sont **fournis**, rien à aller chercher à la main. Sur une clé LUDO déjà préparée :
 
 ```
 python outils/outils-installation.py --cle E:
 ```
 
-(remplacer `E:` par la lettre de la clé ; il faut Python 3 et le SDK .NET 10)
+(remplacer `E:` par la lettre de la clé ; il faut Python 3.12 ou plus et le SDK .NET 10)
 
 | Outil | D'où il vient |
 |---|---|
 | WinDeploy Studio | compilé depuis [`studio/`](studio/), son code est dans ce dépôt |
+| LUDO Mobiles | compilé depuis [`mobiles/`](mobiles/) ; [scrcpy](https://github.com/Genymobile/scrcpy) et le pilote USB de Google sont téléchargés et vérifiés par SHA-256 |
 | WinNTSetup 5.4.2 (JFX) | archive distribuée par [PhoenixPE](https://github.com/PhoenixPE/PhoenixPE), SHA-256 vérifié |
-| Amorce | dernière version de [Amorce-Download](https://github.com/lerapeurdu62280-debug/Amorce-Download), SHA-256 vérifié |
-| Rufus | dernière version officielle sur [GitHub](https://github.com/pbatard/rufus), SHA-256 vérifié |
-| ChromeOS Flex | image officielle de Google (1,3 Go), SHA-256 vérifié |
+| Amorce, « Linux et ChromeOS » | dernière version de [Amorce-Download](https://github.com/lerapeurdu62280-debug/Amorce-Download), SHA-256 vérifié |
+| OrchardWindows | dernière version de [OrchardWindows](https://github.com/lerapeurdu62280-debug/OrchardWindows), SHA-256 vérifié |
 
 Le menu de démarrage de la clé propose aussi Linux Mint et **Android TV** (LineageOS TV 21, version
 communautaire non officielle). Les adresses et les empreintes SHA-256 des images sont dans la liste
@@ -128,7 +176,10 @@ officielle et sa licence d'usage (`scope`).
 | `marque/accroche-live.py` | Injecte le menu Démarrer custom et la marque dans une image Live PhoenixPE (via wimlib) |
 | `marque/essai-vm.py`, `marque/essai-ventoy.py` | Banc de test QEMU headless : menu Ventoy → Windows Live → menu Démarrer |
 | `studio/` | **WinDeploy Studio** : installation de Windows (WPF, .NET 10) |
-| `outils/outils-installation.py`, `outils/guides/` | Met les outils d'installation et leurs guides sur la clé |
+| `outils/outils-installation.py` | Met les outils d'installation et LUDO Mobiles sur la clé |
+| `mobiles/` | **LUDO Mobiles** : Android branché et sauvegardes iPhone (WPF, C# 5) |
+| `outils/orchard-live.py`, `outils/ludo-mobiles.sh` | Fabrique le Lubuntu « Téléphones et tablettes » et son menu |
+| `outils/pilotes.py` | Pose sur la clé les pilotes installés au démarrage du Live |
 | `outils/maj-outils.py` + `Catalogue-Objectif-180.json` | Téléchargement des 180+ outils portables depuis leurs éditeurs officiels |
 | `ventoy/ludo-v2/` | Thème de démarrage Ventoy (fond, police, tuiles de sélection) |
 | `docs/ANALYSE-MEDICAT.md` | Notes de conception, comparaison avec MediCat USB |
@@ -183,8 +234,9 @@ Développé par S.O.S INFO LUDO avec l'aide de **Claude** (Anthropic), via Claud
 
 Photo de Boulogne-sur-Mer : Woodwalker, Wikimedia Commons,
 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), recadrée. Polices Manrope et Unbounded :
-SIL Open Font License. WinNTSetup est un logiciel gratuit de JFX, Rufus un logiciel libre (GPLv3) de
-Pete Batard : ils sont téléchargés chez l'utilisateur, pas recopiés dans ce dépôt.
+SIL Open Font License. WinNTSetup est un logiciel gratuit de JFX. Orchard, Legacy iOS Kit, palera1n, scrcpy,
+Snappy Driver Installer Origin et le pilote USB de Google appartiennent à leurs auteurs : tous sont téléchargés
+chez l'utilisateur, pas recopiés dans ce dépôt.
 
 ## Licence
 

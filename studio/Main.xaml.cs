@@ -28,6 +28,8 @@ public partial class Studio : Window
     Button drive, start, target, next;
     TextBlock headline, sub, source, status, style, version;
     Grid map;
+    Border navMark;
+    Button navHome, navGuide;
     [STAThread]
     public static void Main(string[] args)
     {
@@ -76,15 +78,20 @@ public partial class Studio : Window
     }
     void Nav(string title, int y, Action action)
     {
-        var b = Btn(title, 12, y - 33, 295, 66, action, 24, true);
+        var b = Btn(title, 12, y - 33, 295, 66, () => { CloseGuide(); action(); }, 24, true);
         b.Padding = new(84, 0, 0, 0); b.HorizontalContentAlignment = HorizontalAlignment.Left;
-        if (y == 130)
-        {
-            b.Background = Fade("#133454", "#203C59", 0); b.FontWeight = FontWeights.SemiBold;
-            PanelAt(12, 97, 9, 66, ColorOf("#27D9FF"), "#27D9FF", 5);
-        }
-        var glyph = y switch { 130 => "\uE7B5", 202 => "\uECA5", 272 => "\uEDA2", 341 => "\uE950", 408 => "\uE790", 478 => "\uE716", 548 => "\uE8A5", _ => "\uE713" };
+        if (y == 130) navHome = b;
+        if (y == 618) navGuide = b;
+        var glyph = y switch { 130 => "\uE7B5", 202 => "\uECA5", 272 => "\uEDA2", 341 => "\uE950", 408 => "\uE790", 478 => "\uE716", 548 => "\uE8A5", 618 => "\uE82D", _ => "\uE713" };
         Glyph(glyph, 40, y - 15, 30);
+    }
+    // Le repère de la page ouverte, dans la barre de gauche.
+    void MarkNav(int y)
+    {
+        foreach (var b in new[] { navHome, navGuide }) { b.Background = Brushes.Transparent; b.FontWeight = FontWeights.Normal; }
+        var on = y == 618 ? navGuide : navHome;
+        on.Background = Fade("#133454", "#203C59", 0); on.FontWeight = FontWeights.SemiBold;
+        Canvas.SetTop(navMark, y - 33);
     }
     public Studio()
     {
@@ -108,7 +115,10 @@ public partial class Studio : Window
         Nav("Profils", 478, Profiles);
         Nav("Journal", 548, () => Info("Journal de session", string.Join("\n\n", log)));
         PanelAt(30, 878, 258, 1, Brushes.Transparent);
+        Nav("Guide", 618, OpenGuide);
         Nav("Paramètres", 918, Settings);
+        navMark = PanelAt(12, 97, 9, 66, ColorOf("#27D9FF"), "#27D9FF", 5);
+        MarkNav(130);
         version = Txt("", 38, 962, 270, 20, false, "#D7E4F3"); EngineLabel();
         Txt("Déploiement", 346, 69, 840, 51, true);
         Btn("        Charger un profil", 1245, 81, 266, 52, LoadProfile);

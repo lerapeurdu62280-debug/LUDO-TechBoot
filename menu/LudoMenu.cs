@@ -567,10 +567,38 @@ class Menu : Grid
         });
         action("\uE756", "Invite de commandes", Dock.Left, Cyan, delegate { Executer(sys + "cmd.exe", ""); });
         action("\uE774", "Réseau", Dock.Left, Cyan, delegate { Executer(pf + @"\PENetwork\PENetwork.exe", ""); });
+        action("\uE950", "Pilotes", Dock.Left, Cyan, delegate
+        {
+            pied.Text = Pilotes.Installer(Catalogue.Cle());
+        });
         action("\uE7E8", "Éteindre", Dock.Right, Ambre, delegate { Executer(sys + "wpeutil.exe", "Shutdown"); });
         action("\uE72C", "Redémarrer", Dock.Right, Ambre, delegate { Executer(sys + "wpeutil.exe", "Reboot"); });
         fond.Child = d;
         return fond;
+    }
+}
+
+/// <summary>Les pilotes génériques de la clé (Pilotes\SDIO), installés dans le Live seulement.</summary>
+static class Pilotes
+{
+    static Process encours;
+
+    /// <returns>La phrase à afficher en bas du menu.</returns>
+    public static string Installer(string cle)
+    {
+        // Jamais sur un vrai Windows : le Live est toujours sur X:.
+        if (!Environment.SystemDirectory.StartsWith("X:", StringComparison.OrdinalIgnoreCase)) return "Les pilotes ne s'installent que dans le Live.";
+        if (encours != null && !encours.HasExited) return "Installation des pilotes déjà en cours…";
+        var dossier = cle + @"\Pilotes\SDIO";
+        if (cle == null || !File.Exists(dossier + @"\ludo.txt")) return "Pilotes absents de la clé.";
+        var programmes = Directory.GetFiles(dossier, "SDIO_x64_R*.exe");
+        if (programmes.Length == 0) return "Pilotes absents de la clé.";
+        try
+        {
+            encours = Process.Start(new ProcessStartInfo(programmes[0], "-script:ludo.txt \"" + cle + "\\LUDO-Travail\\SDIO\"") { UseShellExecute = false, WorkingDirectory = dossier });
+            return "Installation des pilotes lancée : le réseau arrive dans une à deux minutes.";
+        }
+        catch (Exception e) { return "Pilotes : " + e.Message; }
     }
 }
 
@@ -615,6 +643,8 @@ class Programme
             ShowInTaskbar = false, Topmost = true, Title = "LUDO Menu", Content = new Viewbox { Child = menu, StretchDirection = StretchDirection.DownOnly } };
         fenetre.Deactivated += delegate { Cacher(); };
         Relire();
+        // Au démarrage du Live : réseau, disques, USB, pavé tactile, sans rien demander au technicien.
+        if (mode == "/demarrage") Pilotes.Installer(cle);
         var veille = new DispatcherTimer { Interval = TimeSpan.FromSeconds(3) };
         veille.Tick += delegate { if (Catalogue.Cle() != cle) Relire(); };
         veille.Start();

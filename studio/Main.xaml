@@ -24,6 +24,33 @@
     </ControlTemplate></Setter.Value>
    </Setter>
   </Style>
+  <Style TargetType="ScrollBar">
+   <Setter Property="Width" Value="10"/>
+   <Setter Property="MinWidth" Value="10"/>
+   <Setter Property="Template">
+    <Setter.Value><ControlTemplate TargetType="ScrollBar">
+     <Border Background="{DynamicResource Brush.Muted}" CornerRadius="5">
+      <Track Name="PART_Track" IsDirectionReversed="True">
+       <Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="#5A7090" CornerRadius="5"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+      </Track>
+     </Border>
+    </ControlTemplate></Setter.Value>
+   </Setter>
+   <Style.Triggers>
+    <Trigger Property="Orientation" Value="Horizontal">
+     <Setter Property="Width" Value="Auto"/><Setter Property="Height" Value="10"/><Setter Property="MinHeight" Value="10"/>
+     <Setter Property="Template">
+      <Setter.Value><ControlTemplate TargetType="ScrollBar">
+       <Border Background="{DynamicResource Brush.Muted}" CornerRadius="5">
+        <Track Name="PART_Track">
+         <Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="#5A7090" CornerRadius="5"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+        </Track>
+       </Border>
+      </ControlTemplate></Setter.Value>
+     </Setter>
+    </Trigger>
+   </Style.Triggers>
+  </Style>
  </ResourceDictionary></Window.Resources>
  <Viewbox Stretch="Uniform"><Canvas x:Name="Page" Width="1536" Height="1024" Background="{DynamicResource Brush.Page}"/></Viewbox>
 </Window>
