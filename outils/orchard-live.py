@@ -100,6 +100,13 @@ ajouter() {
     chroot "$R" apt-get $APT -q -y --no-install-recommends install /run/iloader.deb
     install -D -m 644 "$2" "$R/opt/magisk/Magisk.apk"
     install -D -m 644 "$IPA" "$R/etc/skel/EverPwnage.ipa"
+    # etc/skel n'atteint que les comptes créés après coup : le copier aussi dans ceux qui existent déjà.
+    for h in "$R"/home/*/; do
+        [ -d "$h" ] || continue
+        p=$(stat -c '%U:%G' "$h")
+        install -m 644 "$IPA" "$h/EverPwnage.ipa"
+        chown "$p" "$h/EverPwnage.ipa"
+    done
     for o in mtkclient edl; do
         [ -d "$R/opt/$o" ] || chroot "$R" git clone -q --depth 1 "https://github.com/bkerler/$o" "/opt/$o"
         chroot "$R" python3 -m venv "/opt/$o/venv"
