@@ -208,9 +208,9 @@ def copie_iso(iso):
 
 def wsl(script, nom, *arguments, variables=None):
     (CACHE / nom).write_text(script, encoding="utf-8", newline="\n")
-    commande = "".join(f"{cle}={valeur} " for cle, valeur in (variables or {}).items())
-    commande += " ".join(["bash", wsl_chemin(CACHE / nom), *arguments])
-    subprocess.run(["wsl.exe", "-u", "root", "--exec", "sh", "-c", commande], check=True)
+    env = dict(**(variables or {}))
+    subprocess.run(["wsl.exe", "-u", "root", "--exec", "env", *(f"{c}={v}" for c, v in env.items()),
+                    "bash", wsl_chemin(CACHE / nom), *arguments], check=True)
 
 
 def mettre_a_jour(cle):
