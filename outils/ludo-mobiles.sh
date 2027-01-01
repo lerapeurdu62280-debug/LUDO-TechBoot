@@ -148,6 +148,26 @@ Le guide s'ouvre, choisis l'appareil et sa version : $GUIDE/get-started/" ;;
 guide() { xdg-open "$1" >/dev/null 2>&1 & }
 sideload() { guide "$1"; iloader >/dev/null 2>&1 & }
 
+compte_atelier() {
+    etapes "Lancer" "COMPTE APPLE DE L'ATELIER (Plumesign)
+
+Sert à signer les .ipa (EverPwnage et autres) sans redonner le compte du client
+à chaque fois. À faire UNE SEULE FOIS : ensuite le compte reste enregistré sur
+cette clé.
+
+Le mot de passe tapé ici n'est vu par personne d'autre qu'Apple.
+
+1. « Lancer » ouvre Legacy iOS Kit.
+2. Flèches jusqu'à « Sideload IPA », puis Entrée.
+3. Flèches jusqu'à « Manage Plumesign Accounts », puis Entrée.
+4. « Add Account », entre l'identifiant Apple de l'atelier puis son mot de passe.
+5. « Go Back » deux fois pour revenir au menu principal.
+
+Ensuite, dans « Jailbreak », choisis « Install IPA using Plumesign » : ce compte
+sera déjà sélectionné." \
+    && terminal 'cd "$HOME/Legacy-iOS-Kit" && ./restore.sh'
+}
+
 everpwnage() {
     etapes "Lancer" "EVERPWNAGE : jailbreak en .ipa pour puces 32 bits (A4, A5, A6), iOS 7.0 à 9.3.6.
 Depuis ce PC, avec Legacy iOS Kit.
@@ -158,8 +178,8 @@ AVANT : sauvegarde les données de l'appareil.
 2. « Lancer » ouvre Legacy iOS Kit.
 3. Flèches jusqu'à « Sideload IPA », puis Entrée.
 4. « Select IPA », choisis EverPwnage.ipa dans le dossier personnel.
-5. « Install IPA using Plumesign » (recommandé) : demande l'identifiant Apple du client.
-   Envoyé à Apple seulement, pour signer l'app.
+5. « Install IPA using Plumesign » (recommandé) : signe avec le compte Apple de l'atelier
+   déjà enregistré (menu « Enregistrer le compte Apple de l'atelier », à faire une fois).
 6. Ouvre l'app EverPwnage sur l'appareil et suis ses instructions." \
     && terminal 'cd "$HOME/Legacy-iOS-Kit" && ./restore.sh'
 }
@@ -308,6 +328,7 @@ while choix=$(zenity --list --title="$TITRE" --width=780 --height=660 --text="Do
     jailbreak "Jailbreak, pas à pas (lit l'appareil branché)"  "iPhone, iPad" \
     legacy    "Rétrograder ou restaurer un vieil appareil"    "iPhone, iPad (Legacy iOS Kit)" \
     everpwnage "Jailbreak en .ipa : A4, A5, A6, iOS 7.0-9.3.6"  "iPhone, iPad (EverPwnage)" \
+    compte     "Enregistrer le compte Apple de l'atelier (une fois)" "iPhone, iPad (Plumesign)" \
     orchard   "Installer Linux (pas sur tous les modèles)"    "iPhone, iPad (Orchard)" \
     iloader   "Installer une application (sideload)"          "iPhone, iPad (iloader)" \
     ifiche    "Fiche de l'appareil"                           "iPhone, iPad" \
@@ -325,6 +346,7 @@ while choix=$(zenity --list --title="$TITRE" --width=780 --height=660 --text="Do
     orchard) orchard app & ;;
     legacy) terminal 'cd "$HOME/Legacy-iOS-Kit" && ./restore.sh' ;;
     everpwnage) everpwnage ;;
+    compte) compte_atelier ;;
     iloader) iloader >/dev/null 2>&1 & ;;
     ifiche) terminal 'idevicepair pair; ideviceinfo | grep -E "^(DeviceName|ProductType|ProductVersion|SerialNumber|InternationalMobileEquipmentIdentity|ActivationState):"' ;;
     isauve) d=$(dossier "Où ranger la sauvegarde ?") && terminal 'df -h "$1" | tail -1; idevicepair pair && idevicebackup2 backup --full "$1"' "$d" ;;
